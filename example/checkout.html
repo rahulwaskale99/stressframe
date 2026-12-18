@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+  <title>Solar — ticket checkout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      font:
+        16px Arial,
+        sans-serif;
+      color: #17171b;
+      background: white;
+    }
+    body {
+      margin: 0;
+      padding: 17px 19px;
+    }
+    header,
+    .row,
+    .bar,
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    header {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 15px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo i {
+      width: 17px;
+      height: 17px;
+      background: repeating-conic-gradient(
+        #222 0 18deg,
+        transparent 18deg 36deg
+      );
+      border-radius: 50%;
+      position: relative;
+    }
+    .logo i:after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 3px solid #222;
+      border-radius: 50%;
+    }
+    small {
+      font-size: 0.78rem;
+      color: #68686f;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+    .poster {
+      position: relative;
+      overflow: hidden;
+      border-radius: 11px;
+      isolation: isolate;
+      background: linear-gradient(110deg, #fa3f0d 0%, #ff6714 40%, #ffc453);
+      height: 125px;
+      color: #fff9e8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 13px 15px;
+    }
+    .poster b {
+      font: bold 50px/0.95 Arial;
+      letter-spacing: -4px;
+      margin-left: -2px;
+    }
+    .poster span,
+    .poster em {
+      font:
+        700 10px/1.2 "Courier New",
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .poster svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.21rem;
+      letter-spacing: -0.7px;
+      margin: 14px 0 3px;
+    }
+    .row {
+      font-size: 0.92rem;
+    }
+    .bar {
+      border-top: 1px solid #e7e7ed;
+      margin: 13px 0 0;
+      padding: 13px 0;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    strong {
+      font: bold 1.4rem Arial;
+      letter-spacing: -0.7px;
+    }
+    .counter {
+      font-weight: 600;
+      gap: 11px;
+    }
+    button {
+      border: none;
+      cursor: pointer;
+      font: 600 0.94rem/1 Arial;
+      color: white;
+      background: #16161b;
+      border-radius: 9px;
+      height: 43px;
+      width: 100%;
+    }
+    button:disabled {
+      opacity: 0.7;
+    }
+    .counter button {
+      border: 1px solid #dddde3;
+      font-size: 16px;
+      border-radius: 50%;
+      height: 28px;
+      width: 28px;
+      background: white;
+      color: #16161b;
+    }
+    .info {
+      margin-bottom: 17px;
+    }
+    #message {
+      border-radius: 9px;
+      font-size: 0.93rem;
+      font-weight: bold;
+      background: #def8ec;
+      color: #126847;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 8px 6px;
+    }
+    #message.bad {
+      background: #ffe7e3;
+      color: #ba2f19;
+    }
+    #message:before {
+      content: "✓";
+      font-size: 13px;
+      line-height: 18px;
+      background: #177d58;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      width: 18px;
+      height: 18px;
+    }
+    #message.bad:before {
+      content: "!";
+      background: #cb3326;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <header>
+    <span class="logo"><i></i>passkit</span><small>Ticket checkout</small>
+  </header>
+  <div class="poster">
+    <svg viewBox="0 0 350 125" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="disco" x2=".9" y2=".7">
+          <stop stop-color="#ff9a12" />
+          <stop offset=".55" stop-color="#b51b21" />
+          <stop offset="1" stop-color="#170b28" />
+        </linearGradient>
+        <filter id="grain">
+          <feTurbulence
+            baseFrequency=".65"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+      </defs>
+      <g transform="translate(263 63) rotate(-38)">
+        <circle fill="url(#disco)" r="80" />
+        <g id="lines" fill="none" stroke="#1e0b1b" stroke-width="2.6"></g>
+      </g>
+      <rect
+        width="350"
+        height="125"
+        filter="url(#grain)"
+        opacity=".25"
+        style="mix-blend-mode: multiply"
+      />
+    </svg>
+    <span>Open air &nbsp;/&nbsp; 08</span><b>SOLAR</b
+    ><em>Sound festival<br />Berlin &nbsp; DE</em>
+  </div>
+  <h1>Solar Sound Festival</h1>
+  <small>Sat, 19 Jun &nbsp;·&nbsp; Berlin &nbsp;·&nbsp; 18:00</small>
+  <div class="bar"></div>
+  <div class="row" id="ticket">
+    <div>General admission</div>
+    <div class="counter">
+      <button id="less" aria-label="Remove ticket">−</button
+      ><span id="qty">1</span
+      ><button id="add" aria-label="Add ticket">+</button>
+    </div>
+  </div>
+  <div class="bar">
+    <span id="label">Total</span><strong id="amount">$64.00</strong>
+  </div>
+  <button id="buy">Place order</button>
+  <div id="message" role="status" hidden></div>
+  <script>
+    const fixed = location.pathname === "/fixed";
+    const el = (id) => document.getElementById(id);
+    for (let i = -78; i < 80; i += 4) {
+      const w = Math.sqrt(80 * 80 - i * i);
+      el("lines").innerHTML +=
+        '<ellipse cy="' + i + '" rx="' + w + '" ry="' + w * 0.21 + '"/>';
+    }
+    if (!fixed) el("ticket").style.minWidth = "334px";
+    let quantity = 1,
+      pending = 0,
+      orders = 0;
+    function update(n) {
+      quantity = Math.max(1, Math.min(6, quantity + n));
+      el("qty").textContent = quantity;
+      el("amount").textContent = "$" + quantity * 64 + ".00";
+    }
+    el("less").onclick = () => update(-1);
+    el("add").onclick = () => update(1);
+    function message(text, bad) {
+      el("message").hidden = false;
+      el("message").classList.toggle("bad", bad);
+      el("message").textContent = text;
+    }
+    el("buy").onclick = async () => {
+      if (fixed && (pending || orders)) return;
+      pending++;
+      el("buy").textContent = "Processing…";
+      el("buy").disabled = fixed;
+      el("less").disabled = el("add").disabled = true;
+      try {
+        const response = await fetch("/orders", {
+          method: "POST",
+          body: JSON.stringify({ quantity }),
+        });
+        if (!response.ok) throw new Error("Unavailable");
+        orders++;
+        el("ticket").innerHTML =
+          "<span>" +
+          orders +
+          " order" +
+          (orders > 1 ? "s" : "") +
+          " placed</span><b>" +
+          quantity * orders +
+          " tickets</b>";
+        el("label").textContent = "Amount charged";
+        el("amount").textContent = "$" + quantity * orders * 64 + ".00";
+        el("buy").hidden = true;
+        message(orders > 1 ? "Charged twice" : "Order confirmed", orders > 1);
+      } catch {
+        if (fixed) {
+          el("buy").disabled = false;
+          el("buy").textContent = "Try again";
+          el("label").textContent = "Network error";
+        }
+      } finally {
+        pending--;
+        if (!pending) document.body.dataset.done = "true";
+      }
+    };
+  </script>
+</html>

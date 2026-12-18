@@ -1,0 +1,24 @@
+{
+  "name": "stressframe",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Replay one browser flow under stress and export an offline, frame-by-frame test report.",
+  "bin": {
+    "stressframe": "bin/cli.mjs"
+  },
+  "author": "Rahul Waskale (https://github.com/rahulwaskale99)",
+  "license": "MIT",
+  "repository": "github:rahulwaskale99/stressframe",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node example/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "node test/ui.mjs",
+    "start": "node bin/cli.mjs --demo"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

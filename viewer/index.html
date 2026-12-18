@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="Inspect a real Playwright run under double clicks, connection loss, slow APIs and compact screens. Stressframe is an open-source browser testing tool by Rahul Waskale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%236147ef' width='32' height='32' rx='8'/%3E%3Cpath fill='white' d='M4 23L12 8h5L9 23zm7 0 8-15h5l-8 15zm7 0 8-15 2 5-5 10z'/%3E%3C/svg%3E">
+<title>Stressframe · Browser report</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="wordmark"><svg viewBox="0 0 38 32" width="34" height="31" fill="currentColor" aria-hidden="true"><path d="M0 28 13 4h7L7 28zm10 0L23 4h7L17 28zm10 0L33 4l3.5 6.5L27 28z"/></svg>Stressframe</div>
+<div class="by">by <a href="https://github.com/rahulwaskale99" target="_blank" rel="noopener">waskel_ji</a></div>
+<a class="source" href="https://github.com/rahulwaskale99/stressframe" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub<i data-icon="arrow"></i></a>
+</div></header>
+<main class="wrap">
+<section class="heading">
+<div><div class="eyebrow"><i data-icon="folder"></i><span id="sub"></span><span class="slash">/</span>Browser report</div>
+<h1 id="title"></h1></div>
+<div class="actions">
+<div class="dropdown">
+<button id="export" class="button" aria-expanded="false"><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+<div id="options" hidden><button id="save">Offline report <span>HTML</span></button><button id="results">Test results <span>JSON</span></button></div>
+</div>
+<button id="play" class="button primary"></button>
+</div>
+</section>
+<div class="desk">
+<aside>
+<section class="panel suite">
+<div id="builds" aria-label="Build"></div>
+<div class="score"><b id="total"></b><span id="status"></span></div>
+<div id="meter" aria-hidden="true"></div>
+<div class="label">Test conditions</div>
+<nav id="cases" aria-label="Test conditions"></nav>
+</section>
+<section class="panel outcome">
+<div class="review"><b id="checks-title">Checks</b><span id="counts"></span></div>
+<div id="checks"></div>
+</section>
+</aside>
+<section class="panel studio">
+<div class="bar"><div class="baricon" data-icon="layers"></div><div><h2 id="scenario"></h2><p id="note"></p></div>
+<button id="compare" aria-pressed="false" title="Compare the first and last builds"><i data-icon="columns"></i><span>Compare builds</span></button>
+<button id="zoom" title="Expand comparison" aria-label="Expand comparison"><i data-icon="expand"></i></button>
+</div>
+<div id="stage"></div>
+<div class="transport">
+<button id="prev" title="Previous step (←)" aria-label="Previous step"><i data-icon="left"></i></button>
+<div id="steps" aria-label="Replay steps"></div>
+<button id="next" title="Next step (→)" aria-label="Next step"><i data-icon="right"></i></button>
+</div>
+</section>
+</div>
+<footer><span><i data-icon="browser"></i>Captured in Chromium</span><span class="shortcuts"><kbd>←</kbd><kbd>→</kbd> Step <kbd>Space</kbd> Replay</span><a href="https://github.com/rahulwaskale99/stressframe#test-your-own-app" target="_blank" rel="noopener">Test your own app <i data-icon="arrow"></i></a></footer>
+</main>
+<dialog id="detail"><div class="dialog-head"><b id="detailtitle"></b><button aria-label="Close preview" id="close"><i data-icon="x"></i></button></div><div id="full"></div></dialog>
+<noscript>Enable JavaScript to use the offline report viewer.</noscript>
+<script type="application/json" id="recording">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>
