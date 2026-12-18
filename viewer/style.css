@@ -979,3 +979,5 @@ dialog::backdrop {
     font-size: 12px;
   }
 }
+
+@media(max-width:550px){.by{display:none}.source{font-size:12px}.nav{gap:9px}}

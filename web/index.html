@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f9faff">
+<title>Stressframe — Live website tester</title>
+<meta name="description" content="Run real browser checks on your public webpage. Inspect responsive layouts, broken images, labels and offline behavior. Get screenshots and actionable fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%236147ef' width='32' height='32' rx='8'/%3E%3Cpath fill='white' d='M4 23L12 8h5L9 23zm7 0 8-15h5l-8 15zm7 0 8-15 2 5-5 10z'/%3E%3C/svg%3E">
+<style>/*CSS*/</style></head>
+<body>
+<header><div class="container nav">
+<a href="./" class="brand"><svg width="36" height="31" viewBox="0 0 38 32" fill="#6343f0"><path d="M0 28 13 4h7L7 28zm10 0L23 4h7L17 28zm10 0L33 4l3.5 6.5L27 28z"/></svg>Stressframe</a>
+<span class="by">by <a href="https://github.com/rahulwaskale99" target="_blank" rel="noopener">waskel_ji</a></span>
+<nav><button id="about">How it works</button><a href="./replay/" class="replay"><i data-i="film"></i>Flow replay</a>
+<a class="github" href="https://github.com/rahulwaskale99/stressframe" target="_blank" rel="noopener" aria-label="GitHub repository"><i data-i="github"></i><span>GitHub</span></a></nav>
+</div></header>
+<main>
+<section class="hero">
+<div class="wave" aria-hidden="true"><!--ART--></div>
+<div class="inner">
+<div class="tag"><i data-i="radar"></i>Live browser testing</div>
+<h1>Find bugs on <em>your website.</em></h1>
+<p class="lead">Run one URL across seven browser conditions. See screenshots, spot layout issues and get fixes you can use.</p>
+<form id="form" autocomplete="off" novalidate>
+<div class="entry"><i data-i="globe"></i>
+<input id="url" name="site" aria-label="Public website URL" type="text" inputmode="url" placeholder="Enter your website URL" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="750">
+<button id="run" class="primary" type="submit"><i data-i="play"></i>Run tests</button></div>
+<small id="privacy">Only use public URLs you control. Sent to <a href="https://microlink.io/features/function" target="_blank" rel="noopener">Microlink</a> for rendering. Free usage limits apply.</small>
+<div class="examples">Try it on <button type="button" data-example="ticket"><i data-i="ticket"></i>Ticket shop</button>
+<button type="button" data-example="flowtape"><i data-i="wave"></i>FlowTape</button></div>
+</form>
+<div id="alert" role="alert" hidden></div>
+</div></section>
+<div class="container">
+<section id="welcome">
+<div class="row"><h2>Test conditions <span class="count">7</span></h2><button class="link" id="allChecks">View checks <i data-i="list"></i></button></div>
+<div class="conditions" id="conditions"></div>
+<p class="hint" id="hint"></p>
+</section>
+<section id="pending" hidden aria-live="polite">
+<div class="row"><div><h2>Testing your page</h2><p id="phase"></p></div><div id="clock"></div></div>
+<div class="loading"></div>
+<div id="pendingConditions" class="conditions"></div>
+<small>One remote browser session returns the screenshots together. Stopping the wait won’t cancel a run already sent.</small>
+</section>
+<section id="report" hidden>
+<div class="row report-head">
+<div><h2 id="pageName"></h2><div id="meta"></div></div>
+<div class="buttons"><button id="html" class="secondary"><i data-i="download"></i>Save report</button><button id="json" class="secondary"><i data-i="code"></i>JSON</button></div></div>
+<div id="notice" hidden></div>
+<div id="views" aria-label="Captured views"></div>
+<div class="desk">
+<section id="preview" class="panel">
+<div class="row panel-top"><h3 id="viewName"></h3><div class="buttons"><span id="size"></span><button aria-label="Expand screenshot" title="Expand screenshot" id="zoom"><i data-i="zoom"></i></button></div></div>
+<div id="paper"><button id="shot" title="Expand screenshot"><img id="capture" alt="Browser capture"><span id="marker" hidden></span></button></div>
+<div id="caption"></div></section>
+<section class="panel" id="issues">
+<div class="row panel-top"><h3>Findings</h3><button id="copy" class="link"><i data-i="copy"></i>Copy summary</button></div>
+<div id="filters"></div>
+<div id="list"></div>
+</section></div>
+<div class="footnote" id="scope"></div></section>
+<footer><span><i data-i="shield"></i>Read-only checks · No checkout or form submissions</span><a href="https://github.com/rahulwaskale99/stressframe#test-your-own-app" target="_blank" rel="noopener">Test custom flows with the CLI</a></footer>
+</div></main>
+<dialog id="info"><div class="row"><h2>How Stressframe works</h2><button aria-label="Close" data-close><i data-i="x"></i></button></div>
+<p>Enter a public webpage you’re allowed to test. Stressframe asks Microlink to open it in a fresh Chromium session, reload it, resize the viewport and collect screenshots. No account or extension is needed.</p>
+<p>We check the page you enter. We don’t crawl your site, use your cookies, click controls or place orders. For double-click and API failure tests with your own business rules, use the <a href="./replay/">scripted flow replay</a> and CLI.</p>
+<p>The provider can see the URL and page content. Free browser runs have time and request limits. If rendering fails, a direct read can still check the initial HTML when the website permits it. Partial reports are labeled.</p>
+<h3>Browser checks</h3><ul id="rules"></ul><p>“Review” flags need judgement. These checks don’t certify accessibility or guarantee a bug-free site.</p></dialog>
+<dialog id="large"><div class="row"><b id="fullName"></b><button aria-label="Close screenshot" data-close><i data-i="x"></i></button></div><img id="full" alt="Expanded browser capture"></dialog>
+<script id="snapshot" type="application/json">null</script>
+<script>/*APP*/</script></body></html>

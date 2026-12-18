@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const chrome = await launch();
 const tmp = await mkdtemp(join(tmpdir(), "stressframe-ui-"));
 try {
-  const actual = JSON.parse(await readFile("dist/results.json"));
+  const actual = JSON.parse(await readFile("dist/replay/results.json"));
   assert.deepEqual(
     actual.builds[0].runs.filter((r) => !r.pass).map((r) => r.id),
     ["double", "drop", "compact"],
@@ -28,7 +28,7 @@ try {
       Promise.all([...document.images].map((i) => i.decode())),
     );
   };
-  await open(process.argv[2] || pathToFileURL("dist/index.html").href);
+  await open(process.argv[2] || pathToFileURL("dist/replay/index.html").href);
   const text = (id) => page.locator("#" + id).textContent();
   assert.equal(await text("scenario"), "Double tap");
   assert.match(await text("checks"), /256/);

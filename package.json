@@ -1,8 +1,8 @@
 {
   "name": "stressframe",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Replay one browser flow under stress and export an offline, frame-by-frame test report.",
+  "description": "Test a public URL in Chromium or compare scripted Playwright flows. Export interactive offline reports.",
   "bin": {
     "stressframe": "bin/cli.mjs"
   },
@@ -13,12 +13,16 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node example/build.mjs",
+    "build": "node web/build.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:ui": "node test/ui.mjs",
+    "test:ui": "node test/ui.mjs && node test/website.mjs",
     "start": "node bin/cli.mjs --demo"
   },
   "dependencies": {
     "playwright-core": "1.66.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "esbuild": "^0.25.11"
   }
 }
