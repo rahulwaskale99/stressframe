@@ -168,11 +168,24 @@ export default async ({ page }) => {
         }
         const diff = root.scrollWidth - root.clientWidth;
         if (diff > 1) {
-          const node = all("body *").find(
-            (el) =>
-              el.getBoundingClientRect().right > root.clientWidth + 1 &&
-              el.getBoundingClientRect().right >= root.scrollWidth - 1,
-          );
+          const node = all("body *").find((el) => {
+            if (!(el instanceof HTMLElement)) return false;
+            const right = el.getBoundingClientRect().right + scrollX;
+            if (Math.abs(right - root.scrollWidth) > 1) return false;
+            for (
+              let p = el.parentElement;
+              p && p !== root;
+              p = p.parentElement
+            ) {
+              const style = getComputedStyle(p);
+              if (
+                style.overflowX !== "visible" &&
+                p.getBoundingClientRect().right + scrollX < right - 1
+              )
+                return false;
+            }
+            return getComputedStyle(el).position !== "fixed";
+          });
           hit("overflow", node, diff + " px");
         }
         for (const el of all("h1,h2,h3,p,button,label")) {

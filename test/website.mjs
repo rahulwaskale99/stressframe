@@ -50,6 +50,7 @@ try {
   const data = await probe({ page: adapter });
   assert.equal(data.views.length, 7);
   assert.equal(data.views[2].results.overflow[0][0], "33 px");
+  assert.equal(data.views[2].results.overflow[0][1], "div#ticket");
   assert.equal(data.views[6].offline, true);
   assert.equal(data.views[5].size, 24);
   const page = await browser.newPage();

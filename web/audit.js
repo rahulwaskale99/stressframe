@@ -228,7 +228,11 @@ export function findings(report) {
       report.errors.map((message) => [message, "", null]),
     );
   return [...groups.values()].sort((a, b) =>
-    a.level === b.level ? 0 : a.level === "issue" ? -1 : 1,
+    a.level === b.level
+      ? Number(b.key === "overflow") - Number(a.key === "overflow")
+      : a.level === "issue"
+        ? -1
+        : 1,
   );
 }
 

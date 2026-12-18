@@ -49,7 +49,10 @@ const page = (await read("web/index.html"))
 await writeFile("dist/index.html", page);
 await copyFile("dist/replay/results.json", "dist/results.json");
 const fixture = (await read("example/checkout.html"))
-  .replace("<title>", '<meta name="robots" content="noindex"><title>')
+  .replace(
+    "<title>",
+    '<meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>',
+  )
   .replace(
     /<script>[\s\S]*?<\/script>/,
     "<script>for(let i=-78;i<80;i+=4){const w=Math.sqrt(6400-i*i);document.getElementById(\"lines\").innerHTML+='<ellipse cy=\"'+i+'\" rx=\"'+w+'\" ry=\"'+w*.21+'\"/>'}</script>",

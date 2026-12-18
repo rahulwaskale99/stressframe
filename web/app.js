@@ -264,7 +264,7 @@ function show(data) {
   filter = "all";
   index = items[0]?.occurrences[0].i || 0;
   const browser = data.kind === "browser";
-  $("pageName").textContent = new URL(data.url).hostname;
+  $("pageName").textContent = data.title || new URL(data.url).hostname;
   $("url").value = data.url;
   document.body.classList.add("compact");
   $("welcome").hidden = true;
