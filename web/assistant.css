@@ -1,0 +1,157 @@
+#keys,
+#ask {
+  font-size: 14px;
+  font-weight: 600;
+  color: #533bc2;
+}
+#ask {
+  padding: 7px 10px;
+  background: #eeeaff;
+  border-radius: 9px;
+}
+#keys {
+  border-left: 1px solid #dbd7ed;
+  padding: 0 0 0 12px;
+}
+.keyrow {
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+#guide,
+#config {
+  width: min(94vw, 570px);
+}
+#guide hr {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  margin: 22px 0;
+}
+#guide textarea,
+#config input {
+  display: block;
+  width: 100%;
+  border: 1px solid #d7d6e9;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 7px;
+  font: inherit;
+  resize: vertical;
+}
+#config a,
+#guide a,
+#keyState {
+  font-size: 14px;
+}
+#guide h3 {
+  margin: 0;
+}
+#guide label,
+#config label {
+  font-weight: 620;
+  font-size: 15px;
+}
+#guide label {
+  display: block;
+  margin-top: 17px;
+}
+#config .row:not(:first-child),
+#microlinkRow {
+  margin-top: 21px;
+}
+#guide small,
+#config small {
+  margin-top: 8px;
+}
+#guide .primary,
+#config .primary {
+  min-height: 43px;
+}
+#send:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+#context:not(:empty),
+#answer:not(:empty) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+  background: #f2f1fc;
+  color: #383551;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#keyError {
+  color: #b72233;
+}
+.keylinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 875px) {
+  .nav nav {
+    gap: 12px;
+  }
+  .nav .by {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  .nav #about,
+  .nav .github span {
+    display: none;
+  }
+  .nav .github {
+    border: none;
+    padding: 0;
+    box-shadow: none;
+  }
+  .nav .replay {
+    font-size: 0;
+    gap: 0;
+  }
+  .nav .replay i {
+    display: block;
+  }
+  .nav .replay:after {
+    display: none;
+  }
+  .nav #keys {
+    padding-left: 0;
+    border: none;
+  }
+  .nav nav {
+    gap: 10px;
+  }
+  .nav #ask,
+  .nav #keys {
+    font-size: 13px;
+  }
+  .nav #ask {
+    padding: 5px;
+  }
+}
+@media (max-width: 420px) {
+  .nav .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .nav .brand svg {
+    width: 20px;
+  }
+  .nav nav {
+    gap: 7px;
+  }
+  .nav .github {
+    display: none;
+  }
+  #config .row {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}

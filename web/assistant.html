@@ -1,0 +1,25 @@
+<dialog id="guide">
+<div class="row"><h2 id="guideTitle">Project guide</h2><button aria-label="Close guide" data-close>✕</button></div>
+<a href="https://github.com/rahulwaskale99" target="_blank" rel="noopener" class="credit">waskel_ji</a>
+<p id="guideIntro"></p>
+<div class="keyrow"><a target="_blank" rel="noopener" id="repo">Read the README</a><a id="visit" rel="noopener" target="_blank">Open project</a></div>
+<hr>
+<div class="row"><h3>Ask a free AI model</h3><button class="link" id="manageAI">Add key</button></div>
+<span id="keyState"></span>
+<div id="context"></div>
+<label for="question">Your question</label><textarea id="question" rows="3" maxlength="1000" spellcheck="false"></textarea>
+<small>OpenRouter and its selected model receive the project intro, any finding categories shown above and your question. Keep secrets out of the question. Files, screenshots and tested URLs are excluded.</small>
+<div class="keyrow"><button id="send" class="primary">Ask AI</button><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Get a key</a></div>
+<div id="answer" role="status"></div></dialog>
+<dialog id="config">
+<div class="row"><h2>Optional API keys</h2><button data-close aria-label="Close keys">✕</button></div>
+<p>Use your own free-tier keys. These stay in this page’s memory until you clear them or leave. Provider limits apply.</p>
+<section id="microlinkRow">
+<div class="row"><label for="ml">Microlink · browser tests</label><a target="_blank" rel="noopener" href="https://dashboard.microlink.io/">Get a free key</a></div>
+<input type="password" id="ml" maxlength="512" autocomplete="off" spellcheck="false">
+<small>Sent only to Microlink when you run a URL test. Leave blank to use anonymous testing.</small></section>
+<div class="row"><label for="or">OpenRouter · AI help</label><a target="_blank" rel="noopener" href="https://openrouter.ai/settings/keys">Get a key</a></div>
+<input id="or" type="password" maxlength="512" autocomplete="off" spellcheck="false">
+<small>Sent only to OpenRouter when you choose Ask AI. Uses the <a href="https://openrouter.ai/openrouter/free" rel="noopener" target="_blank">free model router</a>. Use a dedicated, limited key.</small>
+<p id="keyError" role="alert"></p><div class="keyrow"><button id="apply" class="primary">Use keys</button><button id="erase">Clear both keys</button></div>
+</dialog>

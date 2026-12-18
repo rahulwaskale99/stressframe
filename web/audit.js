@@ -149,8 +149,10 @@ export function normalize(input) {
     );
   return url.href;
 }
-export function apiURL(target, code) {
-  const api = new URL("https://api.microlink.io/");
+export function apiURL(target, code, keyed = false) {
+  const api = new URL(
+    keyed ? "https://pro.microlink.io/" : "https://api.microlink.io/",
+  );
   api.search = new URLSearchParams({
     url: target,
     meta: "false",

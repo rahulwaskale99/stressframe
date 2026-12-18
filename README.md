@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/rahulwaskale99"><img src="https://raw.githubusercontent.com/rahulwaskale99/rahulwaskale99/main/gallery/signature.svg" width="145" alt="waskel_ji"></a><br><sub>stressframe &nbsp; · &nbsp; <a href="https://rahulwaskale99.github.io/stressframe/?guide=stressframe">Quick start &amp; optional AI help</a></sub></p>
+
 # Stressframe
 
 **Paste a public URL. See where the page breaks.**
@@ -28,6 +30,12 @@ The [browser function](web/probe.js) checks rendered content, document metadata,
 - Each click requests a fresh capture. [Provider quotas](https://microlink.io/docs/api/basics/rate-limit), browser timeouts and site restrictions can limit results. Partial runs show how many views actually ran. If browser testing fails, the app attempts a direct, credential-free HTML read when the site allows it. HTML-only checks cover six basic markup rules and exclude JavaScript and screenshots.
 - Screenshots arrive together. The tester checks one public page and leaves actions like submitting forms, testing double-clicks and simulating failed payments to explicit scripts. It does not provide full-site coverage, physical device testing or accessibility certification.
 - The site runs on GitHub Pages. There is no Stressframe database. Review reports for sensitive information before sharing. The bundled Inter font uses the [SIL Open Font License](https://rahulwaskale99.github.io/stressframe/inter-license.txt).
+
+### Optional API keys
+
+Choose **API keys** to add, replace or clear your own credentials. Get a [Microlink key](https://dashboard.microlink.io/) for personal browser quota and an [OpenRouter key](https://openrouter.ai/settings/keys) for optional explanations via [free models](https://openrouter.ai/openrouter/free). Provider availability and rate limits apply. The site keeps keys only in page memory. Each goes only to its provider in a request header. No keys are included in report downloads.
+
+**AI help** sends your question, the project intro and the visible category summary when you press **Ask AI**. The app excludes screenshots, raw errors and URLs. Keep personal data out of your question. The [project guide](https://rahulwaskale99.github.io/stressframe/?guide=stressframe) also works without a key.
 
 ## Scripted flow replay
 

@@ -42,8 +42,11 @@ function waves() {
     '</g></defs><use href="#fan"/><use href="#fan" transform="translate(1600,525) scale(-1,-1)"/></svg>'
   );
 }
+const dialogs = await read("web/assistant.html");
+const keyStyles = await read("web/assistant.css");
 const page = (await read("web/index.html"))
-  .replace("/*CSS*/", () => css)
+  .replace("/*CSS*/", () => css + keyStyles)
+  .replace("<!--KEYS-->", () => dialogs)
   .replace("/*APP*/", () => app.outputFiles[0].text)
   .replace("<!--ART-->", waves);
 await writeFile("dist/index.html", page);

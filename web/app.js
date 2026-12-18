@@ -1,3 +1,4 @@
+import { setup } from "./assistant.js";
 import {
   rules,
   modes,
@@ -196,15 +197,22 @@ async function run() {
     reason = "";
   try {
     try {
-      const response = await fetch(apiURL(url, __PROBE__), {
+      const key = getBrowserKey();
+      const response = await fetch(apiURL(url, __PROBE__, Boolean(key)), {
+        redirect: "error",
+        headers: key ? { "x-api-key": key } : {},
         credentials: "omit",
         referrerPolicy: "no-referrer",
         signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(45000)]),
         cache: "no-store",
       });
+      if (key && [401, 403].includes(response.status))
+        throw Error(
+          "Microlink rejected this key. Update or clear it under Manage keys.",
+        );
       if (response.status === 429)
         throw Error(
-          "The free remote browser quota has been reached. Try again after the provider resets it.",
+          "Remote browser quota reached. Check your plan or add a free Microlink key under API keys.",
         );
       if (!response.ok)
         throw Error(
@@ -547,3 +555,17 @@ if (archived) {
   show(archived);
   $("report").prepend(el("div", "archive", "Saved report · " + archived.url));
 }
+
+const getBrowserKey = setup({
+  archived,
+  summary: () =>
+    !current
+      ? ""
+      : current.kind +
+        " report · " +
+        current.views.length +
+        " views. Flagged categories: " +
+        (items
+          .map((it) => it.name + " (" + it.occurrences.length + " views)")
+          .join(", ") || "none"),
+});

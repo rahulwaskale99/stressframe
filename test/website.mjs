@@ -15,7 +15,7 @@ const server = createServer(async (req, res) => {
     "/": "index.html",
     "/ticket.html": "ticket.html",
     "/replay/": "replay/index.html",
-  }[req.url];
+  }[req.url.split("?")[0]];
   if (!file) return res.writeHead(404).end();
   res
     .writeHead(200, { "content-type": "text/html" })
@@ -114,6 +114,62 @@ try {
   assert.equal(calls, 1);
   await page.context().setOffline(false);
   await page.goto(base);
+  const dummyAI = "sk-or-local-only-fixture",
+    dummyML = "local-browser-fixture";
+  let asked = false,
+    requested = false;
+  await page.route("https://openrouter.ai/**", (r) => {
+    assert.equal(r.request().headers().authorization, "Bearer " + dummyAI);
+    const body = r.request().postDataJSON();
+    assert.equal(body.model, "openrouter/free");
+    assert(!JSON.stringify(body).includes("example.com"));
+    assert(!JSON.stringify(body).includes("div#ticket"));
+    asked = true;
+    return r.fulfill({
+      json: { choices: [{ message: { content: "Review the overflow." } }] },
+    });
+  });
+  await page.route("https://pro.microlink.io/**", (r) => {
+    assert.equal(r.request().headers()["x-api-key"], dummyML);
+    assert(!r.request().url().includes(dummyML));
+    requested = true;
+    return r.fulfill({
+      json: {
+        statusCode: 200,
+        data: { function: { isFulfilled: true, value: data } },
+      },
+    });
+  });
+  await page.click("#keys");
+  await page.fill("#or", dummyAI);
+  await page.fill("#ml", dummyML);
+  await page.click("#apply");
+  await page.fill("#url","https://example.com/");
+  await page.click("#run");
+  await page.waitForSelector("#report");
+  await page.click("#ask");
+  await page.click("#send");
+  await page.getByText("Review the overflow.", { exact: true }).waitFor();
+  await page.keyboard.press("Escape");
+  assert(asked && requested);
+  assert.equal(
+    await page.evaluate(() => localStorage.length + sessionStorage.length),
+    0,
+  );
+  const request = page.waitForEvent("download");
+  await page.click("#html");
+  const result = await request;
+  await result.saveAs(join(temp, "safe.html"));
+  const exported = await readFile(join(temp, "safe.html"), "utf8");
+  assert(!exported.includes(dummyAI) && !exported.includes(dummyML));
+  await page.click("#keys");
+  await page.click("#erase");
+  await page.click("#ask");
+  assert(await page.isDisabled("#send"));
+  await page.keyboard.press("Escape");
+  await page.goto(base + "?guide=omnisphere");
+  assert.equal(await page.textContent("#guideTitle"), "OmniSphere guide");
+  await page.keyboard.press("Escape");
   limited = true;
   await page.route("https://example.com/**", (r) =>
     r.fulfill({
